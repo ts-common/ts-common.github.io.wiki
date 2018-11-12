@@ -12,7 +12,7 @@
 
 1. Open https://dev.azure.com/azure-public/adx website
 
-1. Go to Pipelines
+1. Go to Pipelines/Build
 
 1. Create new pipeline (New -> New build pipeline)
 
@@ -23,3 +23,43 @@
     1. It should import the azure-pipelines.yml file added in the first steps
 
     1. Click on "Run"
+
+1. Add the "public." prefix to the pipeline's name to avoid confusion with private pipelines
+
+## Creating release
+
+1. Open https://dev.azure.com/azure-public/adx website
+
+1. Go to Pipelines/Releases
+
+1. Edit "Publish to npmjs.com (@azure)" release
+
+1. Add new artifact 
+
+    1. Source type: Build
+
+    1. Project: adx
+
+    1. Source (build pipeline): The source that was created in the previous section
+
+1. Click on the artifact and change the default version to "Latest from the build pipeline default branch with tags" and leave the "Tags" empty
+
+1. Edit the newly created artifact's trigger (the thunder icon)
+
+    1. Enable "Continuous deployment trigger"
+
+    1. Add a build branch filter so it only releases builds from "master" branch
+
+    1. Remember to click "Save"
+
+## Updating the README file
+
+1. Open https://dev.azure.com/azure-public/adx website
+
+1. Go to Pipelines/Build
+
+1. Click three dots in the right top corner and choose "Status badge"
+
+1. Copy "Sample markdown" source code
+
+1. Paste it at the top of the README file
